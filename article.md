@@ -186,7 +186,7 @@ def load_data(filepath):
     df['GDP'] = clean_numeric(df['GDP'])
     
     df = df.sort_values('Date').reset_index(drop=True)
-    df['GDP'] = df['GDP'].fillna(method='ffill')
+    df['GDP'] = df['GDP'].ffill()
     df.dropna(inplace=True)
     
     return df
