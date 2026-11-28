@@ -1,0 +1,14 @@
+[project]
+name = "exploring-us-travel-behavior-with-econometric-analysis"
+version = "0.1.0"
+description = "Companion code for Medium article: exploring US travel behavior with econometric analysis"
+requires-python = ">=3.12"
+dependencies = [
+    "matplotlib>=3.8",
+    "numpy>=1.26",
+    "pandas>=2.0",
+    "statsmodels>=0.14",
+]
+
+[tool.uv]
+package = false
