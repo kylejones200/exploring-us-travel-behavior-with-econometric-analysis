@@ -1,0 +1,34 @@
+Data: data/Monthly_Transportation_Statistics_20261129.csv
+Sample: 70 monthly observations, 2018-01 to 2025-08
+Standard errors: nonrobust
+
+Model 1: Naive regression (miles traveled on gas price)
+  gas price coefficient: 3.035e+10  (p = 8.14e-07)  R2 = 0.303
+Model 2: Controlled (log-log, unemployment, month fixed effects)
+  gas price elasticity: +0.102  (p = 0.015)
+  unemployment coefficient: -0.0248  (p = 1.32e-10)
+  R2 = 0.868
+Model 3: Adding GDP
+  gas price elasticity: +0.068  (p = 0.265)
+  GDP elasticity: +0.091  (p = 0.441)
+  unemployment coefficient: -0.0255  (p = 2.17e-10)
+Model 4: COVID dummy and log gas x COVID
+  COVID dummy: -0.242 log points = -21.5%  (p = 0.086)
+  log gas x COVID: +0.254
+  unemployment p-value: 1.28e-05
+Model 5: Quadratic spline around the COVID onset, plus unemployment
+  R2 = 0.331
+Regression discontinuity at 2020-03 (order-2 polynomial each side)
+  jump in log miles: -0.098  (p = 0.139)
+Chow test (log miles on log gas price, break at the COVID onset)
+  F = 5.06  (p = 0.0090)
+Durbin-Watson
+  Naive Regression: 0.865
+  Controlled Model: 1.056
+  Model with GDP: 1.088
+  COVID Model: 1.062
+  Spline Model: 0.865
+  COVID Discontinuity: 1.000
+
+Figures: figures/fig1_gas_vs_miles.png, figures/fig2_time_series_covid.png, figures/fig3_unemployment_vs_miles.png
+Tables: outputs/summary_statistics.csv, outputs/correlation_matrix.csv, outputs/model_results.txt
